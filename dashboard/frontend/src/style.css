@@ -2,3 +2,21 @@
 .lab-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.lab-heading h2{margin:0}.lab-card{border:1px solid var(--line);background:var(--panel);padding:24px;border-radius:12px;margin:16px 0;overflow-wrap:anywhere}.lab-card h2{margin:8px 0}.lab-stats,.tags{display:flex;gap:12px;flex-wrap:wrap}.lab-stats{margin:18px 0}.lab-stats span,.tags span{border:1px solid var(--line);border-radius:6px;padding:8px 12px}.lab-card details{border-top:1px solid var(--line);padding:16px 0;margin-top:12px}.lab-card summary{cursor:pointer;font-weight:600}.lab-card li{margin:12px 0}.control-detail{padding:14px 0;border-bottom:1px solid var(--line)}
 
 .service-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}.service-card{margin:0}.service-available{color:var(--good)}.service-unavailable{color:var(--bad)}.service-unknown{color:var(--muted)}button:disabled{opacity:.55;cursor:wait}
+
+/* B06 evidence and manual refinement */
+.evidence-panel summary {cursor:pointer; padding: .35rem 0;}
+.evidence-panel > summary {margin-bottom:.5rem;}
+.evidence-id {display:block; overflow-wrap:anywhere; margin-top:.25rem;}
+.evidence-status {font-weight:600;}
+.evidence-status.pass {color:#15803d;}
+.evidence-status.fail,.evidence-status.error {color:#b91c1c;}
+.evidence-status.not_run {color:#64748b;}
+[data-theme="dark"] .evidence-status.pass {color:#86efac;}
+[data-theme="dark"] .evidence-status.fail,[data-theme="dark"] .evidence-status.error {color:#fca5a5;}
+[data-theme="dark"] .evidence-status.not_run {color:#cbd5e1;}
+.evidence-table-wrap,.manual-markdown {overflow:auto;}
+.evidence-table,.manual-markdown table {border-collapse:collapse;width:100%;font-size:.85rem;}
+.evidence-table th,.evidence-table td,.manual-markdown th,.manual-markdown td {text-align:left;padding:.45rem .55rem;border-bottom:1px solid currentColor;vertical-align:top;}
+.manual-markdown {max-height:65vh;padding:.5rem;overflow-wrap:anywhere;}
+.manual-markdown pre {overflow:auto;padding:.75rem;border:1px solid currentColor;border-radius:.4rem;white-space:pre;}
+.manual-markdown code {font-family:monospace;}
