@@ -52,8 +52,8 @@ export default function Runs(){
    {latest.recovery_required&&<p role="alert">Manual recovery required. Do not remove the lock until runner termination and scoped cleanup are verified.</p>}
    {latest.status==='error'&&<p>Execution error is not a failed security assertion.</p>}
   </article>}
-  {latest&&latest.status!=='running'&&latest.evidence_path&&<Results key={latest.run_id} runId={latest.run_id}/>}
+  {latest&&latest.status!=='running'&&latest.evidence_path&&<Results key={"evidence-"+latest.run_id} runId={latest.run_id}/>}
   <Manual labId="lab-01"/>
-  {latest&&<Timeline key={latest.run_id} runId={latest.run_id}/>}
+  {latest&&<Timeline key={"timeline-"+latest.run_id} runId={latest.run_id}/>}
  </section>
 }
