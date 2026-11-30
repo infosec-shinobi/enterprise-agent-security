@@ -34,3 +34,6 @@ class Capabilities(BaseModel):
 @app.get("/api/v1/capabilities", response_model=Capabilities)
 def capabilities():
     return Capabilities()
+
+from dashboard.backend.static_ui import install_ui
+install_ui(app)
