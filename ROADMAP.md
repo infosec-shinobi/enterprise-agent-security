@@ -14,14 +14,15 @@ An interactive, local-first enterprise agent security playground with a vendor-n
 - [x] Read-only manifest discovery and dynamic lab cards validated on Windows.
 - [x] Host-side service observations validated on Windows, including optional OpenBao.
 - [x] Lab 01 trusted execution UI validated by user (B04).
-- [x] B05 live events functionally validated by user; theme verification outstanding.
-- [ ] Detailed evidence dashboard, Free Lab and remaining labs not implemented.
+- [x] B05 live events and both themes validated by user.
+- [x] B06 results and manual mode validated, including UI refinements.
+- [ ] Historical evidence browser, Free Lab and remaining labs not implemented.
 
 ## How we work
 
 Pick one work ID per session. Read its dependencies, agree on the change, implement, review, run the smallest relevant test, record actual results and commit. Estimates are timeboxes, not guarantees; split unfinished tasks into smaller follow-ups. Do not mark a task complete solely because code was committed. Use GitHub issues optionally for discussion; this file is the canonical backlog. Update status and next action after each session.
 
-**Next recommended task: B06 — Validate results and manual mode.** D01 and D04 can be picked independently for hands-on infrastructure sessions. Build the GUI MVP before expanding the remaining lab suite.
+**Next recommended task: B07 — Package MVP.** D01 and D04 can be picked independently for hands-on infrastructure sessions. Build the GUI MVP before expanding the remaining lab suite.
 
 ## Work packages
 
@@ -45,7 +46,7 @@ Pick one work ID per session. Read its dependencies, agree on the change, implem
 | Complete · B03 | Service health view | 45–60m | B01 | Bounded probes and health cards | Running, unavailable and unknown states distinguished |
 | Complete · B04 | Run Lab 01 from UI | 60–90m | A05,B02 | Run endpoint and single-run lock | Click starts real runner; duplicate run rejected |
 | Complete · B05 | Stream run events | 60–90m | B04 | SSE endpoint and timeline | Ordered real events appear; disconnect/reconnect supported |
-| In progress · B06 | Show results and manual mode | 45–60m | B05 | Expected/actual results and manual instructions | UI displays pass/fail/error, safe execution diagnostics and links Bash/PowerShell guide; verify timeline in both themes |
+| Complete · B06 | Show results and manual mode | 45–60m | B05 | Expected/actual results and manual instructions | UI displays pass/fail/error, safe execution diagnostics and links Bash/PowerShell guide; verify timeline in both themes |
 | Open · B07 | Package MVP | 45–90m | B06 | Compose profile and startup docs | Localhost-only startup; Windows and Bash walkthroughs |
 
 ### C — Interactive sandbox
@@ -91,7 +92,7 @@ Pick one work ID per session. Read its dependencies, agree on the change, implem
 | --- | --- | --- | --- | --- | --- |
 | Open · F01 | Map test results to control catalog | 45–60m | A05 | Evidence aggregation rules | Untested controls remain untested; no inferred pass |
 | Open · F02 | Build control scorecard | 60–90m | F01,B07 | Control drilldown and coverage view | Latest result, test ID and timestamp visible |
-| Open · F03 | Export evidence | 45–60m | F02 | JSON and Markdown export | No tokens or sensitive values in export |
+| Open · F03 | Browse and export historical evidence | 60–90m | F01,F02 | Bounded paginated run index, filters, detail reuse, JSON and Markdown export | Historical runs survive restart; filter by lab/outcome/date; exact run identity; invalid evidence isolated; no arbitrary paths or sensitive values in export |
 | Open · F04 | Cross-platform validation | 60–90m | B07 | Windows/Linux/macOS test matrix | Actual platform results recorded; untested combinations labeled |
 | Open · F05 | CI and release checklist | 60–90m | A06,F04 | CI, dependency checks and release notes | Tests run in CI; limitations documented |
 | Open · F06 | Architecture and catalog review | 60–90m | F02 | Updated diagrams and advanced control backlog | Implemented vs proposed components clearly distinguished |
@@ -158,7 +159,6 @@ Finish B05–B07 first; coordinate I01 with H01 and I02 with C07. Deliver basic 
 | Session | Work ID | Outcome | Next action |
 | --- | --- | --- | --- |
 | Roadmap revision | Planning | Playground direction and backlog established | A01 |
-
 | A01 implementation | A01 | Schema, validator, fixtures and instructions published; execution pending | Validate both fixtures locally |
 | A01 validation | A01 | User confirmed Windows PowerShell valid fixture accepted and invalid fixture rejected with exit 1; other platforms untested | A02 |
 | A02 implementation | A02 | Five ordered scenarios and catalog mappings published; local schema validation pending | Validate Lab 01 manifest |
@@ -187,4 +187,9 @@ Finish B05–B07 first; coordinate I01 with H01 and I02 with C07. Deliver basic 
 | B06 implementation | B06 | Read-only evidence projection, safe diagnostics, manual viewer and ADR-006; validation pending | Validate results and themes |
 
 
-B06 follow-up (2026-11-30): User confirmed all 22 original acceptance criteria, including lock/spool removal and B05 theme verification. UI refinement remains pending validation: duplicate sibling React keys corrected with distinct evidence/timeline prefixes; evidence collapsed by default with run ID, finish time, compact table and outcome colors; manual rendered using pinned react-markdown 10.1.0 and remark-gfm 4.0.1, raw HTML skipped, links inert and images suppressed. Run npm install and npm run build; verify one evidence panel across polling and successive runs, collapse state, both themes and rendered manual. Lockfile generation and independent build validation remain outstanding. B06 stays open until refinement validated.
+B06 implementation history (2026-11-30): User confirmed all 22 original acceptance criteria, including lock/spool removal and B05 theme verification. UI refinement remains pending validation: duplicate sibling React keys corrected with distinct evidence/timeline prefixes; evidence collapsed by default with run ID, finish time, compact table and outcome colors; manual rendered using pinned react-markdown 10.1.0 and remark-gfm 4.0.1, raw HTML skipped, links inert and images suppressed. Run npm install and npm run build; verify one evidence panel across polling and successive runs, collapse state, both themes and rendered manual. Lockfile generation and independent build validation remain outstanding. Refinement subsequently validated; B06 complete.
+
+
+2026-11-30: User confirmed all 22 original B06 checks and all 12 UI refinement checks, including lock/spool cleanup, both themes, rendered Markdown, compact collapsible evidence, run identity, no duplicate panels during polling, replacement on subsequent runs and SSE continuity. B05 theme check closed. No independent runtime execution by author; dependency lockfile and original tools test-count discrepancy remain outstanding.
+
+F01 should establish bounded validated evidence discovery and aggregation; F03 exposes the historical browser in the Evidence workspace and reuses B06 details. B07 remains next. No historical browser implemented in this session.
