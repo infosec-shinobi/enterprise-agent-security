@@ -1,4 +1,4 @@
-# Playground — B06
+# Playground — B07
 
 Local development shell with B02 read-only manifest discovery; B03 host-side service probes; B04 allowlisted Lab 01 execution; B06 exact-ID evidence reads and manual guides; no framework mappings or historical enumeration yet. React/TypeScript/Vite on 127.0.0.1:5173 proxies /api to FastAPI on 127.0.0.1:8090. No Docker socket, CORS wildcard, arbitrary command endpoint or external listener. TrustedHost middleware is defense in depth, not authentication. Do not expose either development server to a network. Existing lab ports 8000/8001/8081 are unchanged.
 
@@ -145,3 +145,8 @@ B06 follow-up (2026-11-30): User confirmed all 22 original acceptance criteria, 
 
 
 2026-11-30: User confirmed all 22 original B06 checks and all 12 UI refinement checks, including lock/spool cleanup, both themes, rendered Markdown, compact collapsible evidence, run identity, no duplicate panels during polling, replacement on subsequent runs and SSE continuity. B05 theme check closed. No independent runtime execution by author; dependency lockfile and original tools test-count discrepancy remain outstanding.
+
+
+## B07 — Packaged host startup
+
+See [ADR-007](../docs/adr/ADR-007-host-packaging.md). Stop development servers first. Python 3.10–3.13, Node 22 LTS, Docker CLI/Compose and a local Docker context required for setup. Create .venv if missing (Windows: py -3 -m venv .venv; Bash: python3 -m venv .venv). Existing npm lock predates B06 Markdown dependencies: from dashboard/frontend run npm install --package-lock-only --ignore-scripts, review git diff -- package-lock.json, then npm ci and npm run build via launcher. Commit reviewed lockfile before release. From root run Windows: .\\.venv\\Scripts\\python.exe dashboard/launch.py --setup; Bash: .venv/bin/python dashboard/launch.py --setup. Open http://127.0.0.1:8090. Subsequent launches omit --setup. Node not required at runtime. Stop with Ctrl+C when idle. Preserve data/ on upgrades; never remove recovery marker automatically. No Compose dashboard profile or Docker socket mount. Python version pins are candidate lock, not hash verified. Run python -m pip check and all dashboard tests including dashboard.backend.test_static_ui (54 expected total); original tools tests unchanged. Verify root/assets, API 404, untrusted Host, origin rejection, run/stream/results/manual, cleanup, restart and exact-ID historical evidence. No independent execution yet.
