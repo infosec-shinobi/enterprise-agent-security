@@ -22,7 +22,7 @@ An interactive, local-first enterprise agent security playground with a vendor-n
 
 Pick one work ID per session. Read its dependencies, agree on the change, implement, review, run the smallest relevant test, record actual results and commit. Estimates are timeboxes, not guarantees; split unfinished tasks into smaller follow-ups. Do not mark a task complete solely because code was committed. Use GitHub issues optionally for discussion; this file is the canonical backlog. Update status and next action after each session.
 
-**Next recommended task: B07 — Package MVP.** D01 and D04 can be picked independently for hands-on infrastructure sessions. Build the GUI MVP before expanding the remaining lab suite.
+**Next recommended task: B07 — Validate packaged MVP and finalize dependency locks.** D01 and D04 can be picked independently for hands-on infrastructure sessions. Build the GUI MVP before expanding the remaining lab suite.
 
 ## Work packages
 
@@ -47,7 +47,7 @@ Pick one work ID per session. Read its dependencies, agree on the change, implem
 | Complete · B04 | Run Lab 01 from UI | 60–90m | A05,B02 | Run endpoint and single-run lock | Click starts real runner; duplicate run rejected |
 | Complete · B05 | Stream run events | 60–90m | B04 | SSE endpoint and timeline | Ordered real events appear; disconnect/reconnect supported |
 | Complete · B06 | Show results and manual mode | 45–60m | B05 | Expected/actual results and manual instructions | UI displays pass/fail/error, safe execution diagnostics and links Bash/PowerShell guide; verify timeline in both themes |
-| Open · B07 | Package MVP | 45–90m | B06 | Compose profile and startup docs | Localhost-only startup; Windows and Bash walkthroughs |
+| In progress · B07 | Package MVP | 45–90m | B06 | Host launcher, compiled UI, dependency locks and startup docs | Localhost-only startup; Windows and Bash walkthroughs; no socket mount; evidence retained |
 
 ### C — Interactive sandbox
 
@@ -193,3 +193,6 @@ B06 implementation history (2026-11-30): User confirmed all 22 original acceptan
 2026-11-30: User confirmed all 22 original B06 checks and all 12 UI refinement checks, including lock/spool cleanup, both themes, rendered Markdown, compact collapsible evidence, run identity, no duplicate panels during polling, replacement on subsequent runs and SSE continuity. B05 theme check closed. No independent runtime execution by author; dependency lockfile and original tools test-count discrepancy remain outstanding.
 
 F01 should establish bounded validated evidence discovery and aggregation; F03 exposes the historical browser in the Evidence workspace and reuses B06 details. B07 remains next. No historical browser implemented in this session.
+
+
+B07 implementation: host-side launcher and compiled static UI, candidate Python version lock, five static routing tests and ADR-007 published. Existing npm lock stale; regenerate and commit before acceptance. No runtime validation yet. Compose profile deliberately replaced by host launcher to avoid socket exposure.
