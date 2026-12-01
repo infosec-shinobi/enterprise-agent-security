@@ -223,3 +223,6 @@ B07 implementation: host-side launcher and compiled static UI, candidate Python 
 
 
 B07 closure (2026-11-30): User reported 25/25 functional and 5/5 final checks, 54 application tests passing, clean environment setup, Vite 6.4.6, npm ci and audit zero findings, production build and packaged startup. Vite started; API proxy refused connections because backend was stopped, so simultaneous development API integration was not reverified. esbuild 0.25.12 install-script approval warning nonblocking; no blanket approval recommended. Python hash lock, Python/container audits, Linux/macOS and independent execution remain unverified. B07 complete; J01 next.
+
+
+J01 initial implementation: native SVG Components workspace, typed authored Lab 01 dataset, validation, geometry, node inspection and bounded step navigation. No dependencies or backend changes. Run npm ci, npm run build and npm audit from dashboard/frontend. Manual validation pending; no existing frontend lint/test scripts. J02/J03 retain whole-path/reset/playback and additional examples. No live telemetry claims.
