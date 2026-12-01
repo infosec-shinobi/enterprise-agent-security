@@ -22,7 +22,7 @@ An interactive, local-first enterprise agent security playground with a vendor-n
 
 Pick one work ID per session. Read its dependencies, agree on the change, implement, review, run the smallest relevant test, record actual results and commit. Estimates are timeboxes, not guarantees; split unfinished tasks into smaller follow-ups. Do not mark a task complete solely because code was committed. Use GitHub issues optionally for discussion; this file is the canonical backlog. Update status and next action after each session.
 
-**Next recommended task: B07 — Validate packaged MVP and finalize dependency locks.** D01 and D04 can be picked independently for hands-on infrastructure sessions. Build the GUI MVP before expanding the remaining lab suite.
+**Next recommended task: J01 — Typed topology and reusable SVG foundation.** D01 and D04 can be picked independently for hands-on infrastructure sessions. Build the GUI MVP before expanding the remaining lab suite.
 
 ## Work packages
 
@@ -47,7 +47,7 @@ Pick one work ID per session. Read its dependencies, agree on the change, implem
 | Complete · B04 | Run Lab 01 from UI | 60–90m | A05,B02 | Run endpoint and single-run lock | Click starts real runner; duplicate run rejected |
 | Complete · B05 | Stream run events | 60–90m | B04 | SSE endpoint and timeline | Ordered real events appear; disconnect/reconnect supported |
 | Complete · B06 | Show results and manual mode | 45–60m | B05 | Expected/actual results and manual instructions | UI displays pass/fail/error, safe execution diagnostics and links Bash/PowerShell guide; verify timeline in both themes |
-| In progress · B07 | Package MVP | 45–90m | B06 | Host launcher, compiled UI, dependency locks and startup docs | Localhost-only startup; Windows and Bash walkthroughs; no socket mount; evidence retained |
+| Complete · B07 | Package MVP | 45–90m | B06 | Host launcher, compiled UI, dependency locks and startup docs | Localhost-only startup; Windows and Bash walkthroughs; no socket mount; evidence retained |
 
 ### C — Interactive sandbox
 
@@ -148,7 +148,7 @@ Normative baseline: [Interactive architecture diagrams as code](docs/architectur
 
 | Status / ID | Task | Timebox | Depends on | Deliverable | Acceptance criteria |
 | --- | --- | --- | --- | --- | --- |
-| Open · J01 | Typed topology and reusable SVG foundation | 60–90m | B07 | Typed model, validation, geometry helpers, generic SVG, one Lab 01 allowed flow, Components workspace, node inspector, Back/Next and narrative | Dataset swap without renderer edits; finite geometry, unique IDs, valid references and directed continuity; invalid data safe error; keyboard selection, bounded steps, responsive scroll, both themes, independent instance IDs |
+| In progress · J01 | Typed topology and reusable SVG foundation | 60–90m | B07 | Typed model, validation, geometry helpers, generic SVG, one Lab 01 allowed flow, Components workspace, node inspector, Back/Next and narrative | Dataset swap without renderer edits; finite geometry, unique IDs, valid references and directed continuity; invalid data safe error; keyboard selection, bounded steps, responsive scroll, both themes, independent instance IDs |
 | Open · J02 | Complete flow interaction and semantic examples | 60–90m | J01 | Flow selector, whole path, reset/clear, neighborhood highlighting, return and blocked examples, legend | Selection precedence, repeated visits, nested boundaries, keyboard/focus behavior and distinct edge semantics; denied flow ends at enforcement |
 | Open · J03 | Playback and packet animation | 60–90m | J02 | Configurable play/pause, SVG path sampling, reduced-motion support | Elapsed-time animation, final step stops, cancellation on all transitions/unmount, no stale state on dataset replacement |
 | Open · J04 | Components and service observation adapter | 60–90m | J01,H01 | Component catalog topology, dependency and trust-boundary views, observed status overlays, approved local UI links | Planned vs deployed vs observed distinct; unknown/stale explicit; no arbitrary URL probing or automatic external requests |
@@ -220,3 +220,6 @@ B07 implementation: host-side launcher and compiled static UI, candidate Python 
 
 
 2026-11-30 — Diagram planning: reviewed specification and React/TypeScript shell, Labs and shared CSS. Added J01–J12; native SVG replaces proposed React Flow for C06. Detailed implementation plan: [diagram delivery plan](docs/architecture/interactive_diagrams_delivery_plan.md). No application implementation or build performed in this planning session.
+
+
+B07 closure (2026-11-30): User reported 25/25 functional and 5/5 final checks, 54 application tests passing, clean environment setup, Vite 6.4.6, npm ci and audit zero findings, production build and packaged startup. Vite started; API proxy refused connections because backend was stopped, so simultaneous development API integration was not reverified. esbuild 0.25.12 install-script approval warning nonblocking; no blanket approval recommended. Python hash lock, Python/container audits, Linux/macOS and independent execution remain unverified. B07 complete; J01 next.
