@@ -58,7 +58,7 @@ Pick one work ID per session. Read its dependencies, agree on the change, implem
 | Open · C03 | Implement OPA outage scenario | 45–60m | C02 | Controlled dependency fault | Real request returns 503; never interpreted as policy deny |
 | Open · C04 | Implement explicit enforcement bypass demo | 60–90m | C02 | Synthetic-only insecure sandbox mode | Warning shown; actual bypass tested; reset restores enforcement |
 | Open · C05 | Add toggles and scenario presets | 45–90m | C03,C04 | UI controls with actual backend state | Switches reflect acknowledged state, not optimistic claims |
-| Open · C06 | Add live topology | 60–90m | B05,C05 | React Flow nodes and event-linked edges | Real events highlight observed paths; unobserved paths marked unknown |
+| Open · C06 | Integrate sandbox topology | 45–60m | B05,C05,J08 | Validate native SVG topology integration | Real events highlight only supported observations; unobserved paths marked unknown; no second renderer |
 | Open · C07 | Add safe service provisioning design | 45–60m | C01 | Host CLI/allowlisted helper ADR | No unrestricted Docker socket or arbitrary commands; service start/stop deferred until reviewed |
 
 ### D — Identity and credentials
@@ -142,6 +142,27 @@ Use separate owned Compose projects, networks and volumes; resolve fixed-port co
 
 Finish B05–B07 first; coordinate I01 with H01 and I02 with C07. Deliver basic Free Lab through I03–I05 before all ten guided labs are complete. I06–I09 expand the experience as monitoring and service adapters mature. Estimates are timeboxes; split larger tasks as needed.
 
+### J — Interactive diagrams as code
+
+Normative baseline: [Interactive architecture diagrams as code](docs/architecture/interactive_diagrams_as_code.md). J01 is the deliberately limited first iteration; J02–J03 complete the remaining baseline interaction requirements. Subsequent adapters reuse the renderer, not a universal domain model. No diagram is proof of execution.
+
+| Status / ID | Task | Timebox | Depends on | Deliverable | Acceptance criteria |
+| --- | --- | --- | --- | --- | --- |
+| Open · J01 | Typed topology and reusable SVG foundation | 60–90m | B07 | Typed model, validation, geometry helpers, generic SVG, one Lab 01 allowed flow, Components workspace, node inspector, Back/Next and narrative | Dataset swap without renderer edits; finite geometry, unique IDs, valid references and directed continuity; invalid data safe error; keyboard selection, bounded steps, responsive scroll, both themes, independent instance IDs |
+| Open · J02 | Complete flow interaction and semantic examples | 60–90m | J01 | Flow selector, whole path, reset/clear, neighborhood highlighting, return and blocked examples, legend | Selection precedence, repeated visits, nested boundaries, keyboard/focus behavior and distinct edge semantics; denied flow ends at enforcement |
+| Open · J03 | Playback and packet animation | 60–90m | J02 | Configurable play/pause, SVG path sampling, reduced-motion support | Elapsed-time animation, final step stops, cancellation on all transitions/unmount, no stale state on dataset replacement |
+| Open · J04 | Components and service observation adapter | 60–90m | J01,H01 | Component catalog topology, dependency and trust-boundary views, observed status overlays, approved local UI links | Planned vs deployed vs observed distinct; unknown/stale explicit; no arbitrary URL probing or automatic external requests |
+| Open · J05 | Guided walkthrough adapter | 60–90m | J02,B06 | Lab-specific step model linked to manual sections, shell variants and expected outcomes | Back/Next synchronized with narrative; no browser command execution; educational paths labeled illustrative |
+| Open · J06 | Evidence and control relationship adapter | 60–90m | J01,F01,F03 | Run-scoped assertion/control/enforcement graph with drilldown and provenance | Actual validated results only; not_run/unknown distinct; manifest drift visible; no inferred effectiveness or fabricated edges |
+| Open · J07 | Autopilot execution overlay | 60–90m | J02,B05 | Map structured events to known phases/assertions, run-scoped visual progress | Replay/dedup and run identity preserved; no packet traversal inferred from phase events; observation gaps explicit |
+| Open · J08 | Sandbox topology integration | 60–90m | J02,C05 | Baseline vs acknowledged configuration and observed outcomes | No optimistic enforcement state; simulated paths labeled; deny vs outage vs bypass distinct; fulfills C06 |
+| Open · J09 | Identity, lifecycle and containment walkthroughs | 60–90m per lab | J05,D07,E06 | Credential issuance, delegation, revocation and lifecycle datasets | Control/data plane distinct; no secrets; expected vs observed separated; reuse renderer |
+| Open · J10 | Free Lab topology and dependency plan | 60–90m | J04,I04 | Planned and deployed environment diagrams | Environment identity and dependency conflicts explicit; read-only visualization; provisioning remains existing safe API |
+| Open · J11 | Framework and threat relationship views | 60–90m | J06,G05 | Versioned mapping and threat/control relationships | Partial mappings and gaps explicit; no compliance inference; attack paths labeled hypothetical |
+| Open · J12 | Architecture comparison and visualization regression | 60–90m | J03,J08,J10 | Side-by-side baseline/variant views, reusable fixtures and accessibility regression | Independent diagram state, responsive zoom, keyboard, reduced motion, no misleading comparison across evidence versions |
+
+Recommended sequence: B07 closure → J01 → J02 → C01–C05 (J03/J05 can be independent follow-ups) → C06/J08. J04/J06/J07/J09–J12 follow their domain dependencies. J01–J03 are the reusable foundation; C06 owns Sandbox integration acceptance and J08 owns its visualization implementation, not a second renderer.
+
 ## Definition of done
 
 - Small reviewable commit; documentation and relevant tests updated.
@@ -196,3 +217,6 @@ F01 should establish bounded validated evidence discovery and aggregation; F03 e
 
 
 B07 implementation: host-side launcher and compiled static UI, candidate Python version lock, five static routing tests and ADR-007 published. Existing npm lock stale; regenerate and commit before acceptance. No runtime validation yet. Compose profile deliberately replaced by host launcher to avoid socket exposure.
+
+
+2026-11-30 — Diagram planning: reviewed specification and React/TypeScript shell, Labs and shared CSS. Added J01–J12; native SVG replaces proposed React Flow for C06. Detailed implementation plan: [diagram delivery plan](docs/architecture/interactive_diagrams_delivery_plan.md). No application implementation or build performed in this planning session.
