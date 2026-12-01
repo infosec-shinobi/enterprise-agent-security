@@ -1,0 +1,37 @@
+# Interactive diagrams delivery plan
+
+The [interactive diagrams specification](interactive_diagrams_as_code.md) remains normative. This plan stages delivery; it does not waive later requirements or describe implemented functionality.
+
+## Existing frontend integration
+
+React 19.1, TypeScript 5.8.3, Vite 6.4.6; main.tsx uses local Page state, native buttons and conditional workspace rendering, StrictMode, and persistent light/dark theme. Labs, Services and Runs are standalone components. style.css provides --bg, --panel, --line, --text, --muted, --accent, --good and --bad, lab-card and responsive shell. Reuse these conventions. Add Components as a navigation destination without replacing Services (actual health). No existing frontend lint or test script in package.json; build runs tsc --noEmit && vite build. Reinspect before implementation.
+
+## J01 first iteration
+
+- Add src/features/topology/model/topology.types.ts and topology.utils.ts (or equivalent): specification types, validation, derived bounds/path/lookups and flow membership. Validate finite positive rectangles, finite points, unique IDs, references, acyclic nesting and ordered directed continuity; report actionable IDs. Include intermediate nodes and repeated visits. Keep authored absolute coordinates and edge routing in data only.
+- Add generic Topology root, SVG layers, node/edge/container components, controls and inspector; local interaction hook or reducer. Native SVG with per-instance useId marker/accessibility IDs, parent-first containers, directed paths, noninteractive overlays, numbered visits, semantic dash/label legend. No graph library.
+- Add separate data/lab01Topology.ts: synthetic agent, Keycloak, gateway, registry, OPA and protected record operation; confirm exact relationships against reference architecture and Lab 01 implementation. One representative allowed request flow with explicit directed edges; no claim of network trace. Keep control-plane policy evaluation distinct from data-plane operation. Do not invent a separate deployed API if operation is implemented in gateway.
+- Embed in Components workspace, using existing shell and theme tokens. Default unfiltered topology; select representative flow, Back/Next bounded, current node and incoming edges emphasized, narrative with step position. Node selection clears flow and highlights neighborhood; inspector with metadata and clear. Keyboard Enter/Space, scoped arrows/Escape, focus visibility and no focus theft. Responsive derived viewBox, readable minimum width and horizontal scroll, stacked panels.
+- Topology replacement clears state; two instances independent. No playback, packet animation, live discovery, editor, backend persistence or external links in J01. J02 adds remaining flow modes and blocked/return examples; J03 animation and reduced-motion lifecycle.
+- Add model and interaction tests using existing tooling if available; otherwise propose minimal pinned frontend test setup and commit resolved lockfile, or document manual browser coverage and explicit gap. Test invalid fixtures, bounds, path generation, intermediate nodes, repeated visits, step bounds, selection precedence, dataset replacement and independent instances. Browser checks for SVG IDs, keyboard, scroll, themes, narrow screen and zoom. Run existing typecheck, lint, test and build commands as available; currently npm run build includes typecheck, lint/test scripts absent. Run npm ci, npm run build, npm audit; report actual outputs and fix introduced failures. Verify packaged UI and existing backend regressions if integration changes affect them. Do not mark complete until validated.
+
+## Domain separation
+
+Use shared TopologyDefinition as a presentation contract, not a replacement for domain data. Each adapter is a pure projection from a domain-specific typed model plus explicit layout/flow definitions. Keep renderer independent of lab IDs, endpoints, controls, evidence and event schemas. Keep semantic relationship types separate from visual edge styling; evidence links are relationships, not packets. Use stable domain IDs and namespaced view IDs. Preserve source IDs, provenance, timestamps, manifest version and observation status in typed domain records; only safe display metadata reaches renderer. No raw credentials, payloads or arbitrary HTML.
+
+| Domain | Source/model | Projection |
+| --- | --- | --- |
+| Components | component catalog, dependency and boundary definitions; H01 observations | nodes/boundaries/dependencies with separate observed status |
+| Walkthrough | lab-specific steps, manual section IDs, shell instructions, expected outcomes | ordered educational flows and narrative |
+| Evidence | validated run/scenario/control mappings, manifest hash, F01/F03 index | run-scoped relationship graph; no packet animation |
+| Autopilot | B05 structured operation events | observed phase/assertion overlays; no invented network traversal |
+| Sandbox | acknowledged configuration and actual assertions | baseline/variant with explicit simulated vs observed state |
+| Identity/IR | credential/lifecycle/containment steps and actual results when available | issuance, delegation, revocation and containment flows |
+| Free Lab | environment ID, catalog and dependency plan, deployment observations | planned/deployed graph with conflicts |
+| Framework/threat | versioned crosswalk and threat relationships | traceability graph; no compliance or actual attack inference |
+
+Later link native tools only through approved local endpoint directory; never open automatically, expose tokens, or accept arbitrary probe URLs. Keep evidence table and textual narrative as accessible alternatives. Distinguish expected, simulated, configured, observed, unknown and stale. Visual status must not imply control effectiveness. No unrestricted Docker socket or new execution API.
+
+## Scheduling
+
+J01–J03 foundation, J04 components, J05 walkthroughs, J06 evidence, J07 Autopilot, J08 Sandbox (C06 acceptance), J09 identity/lifecycle/IR, J10 Free Lab, J11 framework/threat, J12 comparisons and regression. See ROADMAP for dependencies. Start J01 after B07 closure; do not block all Sandbox work on animation. Keep future changes small and record actual validation. This planning change does not implement or run the frontend.
